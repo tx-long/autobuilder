@@ -1,0 +1,15 @@
+config:
+  version_file: version.json
+  git_ip: YOUR_GITLAB_IP
+  git_PTA: YOUR_GITLAB_PAT
+  build_folder: buildfolder
+  apk_folder: apk
+  output_folder: android/app/build/outputs/apk/release/ # this is based on where the apk will be generated in your repo.
+  android_sdk_path: YOUR_BUILDER_MACHINE_ANDROID_SDK_PATH
+  auto_update_server: root@YOUR_SERVER_IP:/path/to/apk/folder
+  auto_update_password: YOUR_SERVER_PASSWORD
+  apps:
+    - name: YOUR_APP_NAME_1
+      path: apps/YOUR_APP_FOLDER_1 # this path is on your gitlab server
+    - name: YOUR_APP_NAME_2
+      path: apps/YOUR_APP_FOLDER_2 # this path is on your gitlab server
