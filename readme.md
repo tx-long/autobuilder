@@ -1,16 +1,19 @@
 **Objective:**
 This is a tool to automatically build android app base on git tags. 
 This tool is developed to replace the manual building process and will be run in our server for every {YOUR OWN INTERVAL}.
+
 **How to use:**
 - Edit builder.yml to add your apps or change the config.(Just for the first time or when needed)
 - Install python and required libraries (psutil, requests, GitPython, paramiko)
 - Run this script using python: python builder.py
+
 **Structure:**
 This project contain 4 files:
 - builder.yml: The configuration file for the tool.
 - version.json: The latest version tracking file for the tool.
 - builder.py: The main script for the tool.
 - builder.log: The log file for the tool.
+
 **Explain builder.yml**
 - version_file: The version file name.
 - git_ip: The gitlab server ip where store our mobile apps's code.
@@ -24,6 +27,7 @@ This project contain 4 files:
 - apps: The list of apps to build.
     - name: The app name.
     - path: The app path in the gitlab server.
+  
 **Flow of the tool**
 For every {YOUR OWN INTERVAL} of sleeps: 
 1. Load data from version.json and config from builder.yml.
@@ -42,9 +46,11 @@ For every {YOUR OWN INTERVAL} of sleeps:
 14. Upload the apk file to the auto update server.
 15. When finished for all apps update the version.json file with the latest tag.
 16. Sleep for {YOUR OWN INTERVAL}.
+
 **Note:**
 When use this tool at the first time in a new computer, we need to set up and make sure all the app build successfully in the new computer first.
 When all apps build successfully, we can run the tool and when you want to auto upgrade for any app just create and push new tag to the gitlab server. The tool will automatically detect the new tag and build the app.
+
 **To Do:**
 - Add support and auto deploy to App Store for iOS.
 - Auto deploy to CH Play.
